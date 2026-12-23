@@ -1,0 +1,302 @@
+.proto {
+  background: var(--p-bg);
+  color: var(--p-text);
+  min-height: 100%;
+  font-size: 15px;
+  line-height: 1.55;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+  --space: 18px;
+  --round: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.proto * {
+  box-sizing: border-box;
+}
+.proto.dense {
+  --space: 10px;
+  --round: 7px;
+  font-size: 14px;
+}
+.proto .sheet {
+  padding: clamp(20px, 6cqw, 64px);
+  max-width: 1150px;
+  margin: auto;
+}
+.proto.tasks .sheet {
+  max-width: 710px;
+}
+.proto .eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--p-muted);
+}
+.proto h2 {
+  margin: 6px 0 var(--space);
+  font-size: clamp(26px, 4cqw, 42px);
+  line-height: 1.35;
+  font-weight: 750;
+}
+.proto h3 {
+  font-size: 15px;
+  margin: 0 0 var(--space);
+}
+.proto :is(input, button, select) {
+  min-width: 0;
+  padding: 9px 13px;
+  min-height: 42px;
+  border: 1px solid var(--p-line);
+  border-radius: calc(var(--round) * 0.65);
+  font: inherit;
+  color: inherit;
+  background: var(--p-card);
+}
+.proto :is(button, select, label, input[type="checkbox"]) {
+  cursor: pointer;
+}
+.proto button:hover {
+  box-shadow: inset 0 0 0 2px var(--p-ring);
+}
+.proto :focus-visible {
+  outline: 3px solid var(--p-ring);
+  outline-offset: 2px;
+}
+.proto button.primary,
+.proto button[aria-pressed="true"] {
+  background: var(--p-primary);
+  color: var(--p-onPrimary);
+}
+.proto .gallery-grid button[aria-pressed="true"] {
+  background: var(--p-accent);
+  color: var(--p-onAccent);
+}
+.proto form,
+.proto .filters,
+.proto .completion,
+.proto .entry,
+.proto label,
+.proto .distribution > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.proto form,
+.proto .filters {
+  flex-wrap: wrap;
+  margin: var(--space) 0;
+}
+.proto form input:first-child {
+  flex: 2 1 150px;
+}
+.proto form input[type="number"] {
+  flex: 1 1 105px;
+}
+.proto .filters button {
+  font-size: 13px;
+  border-radius: 24px;
+  min-height: 36px;
+}
+.proto .entry,
+.proto .distribution,
+.proto .totals > div,
+.proto .columns > div {
+  background: var(--p-card);
+  padding: var(--space);
+  border: 1px solid var(--p-line);
+  border-radius: var(--round);
+  margin-bottom: 10px;
+}
+.proto .entry > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.proto label input {
+  width: 19px;
+  flex-shrink: 0;
+  accent-color: var(--p-primary);
+}
+.proto .remove {
+  border: 0;
+  font-size: 20px;
+  padding: 0 11px;
+  color: var(--p-muted);
+}
+.proto small,
+.proto s {
+  color: var(--p-muted);
+  display: block;
+}
+.proto .columns,
+.proto .totals,
+.proto .gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space);
+}
+.proto .columns .entry {
+  flex-wrap: wrap;
+  padding: 10px;
+  background: var(--p-bg);
+}
+.proto .columns .entry div {
+  flex-basis: 100%;
+}
+.proto .columns select {
+  flex: 1;
+  font-size: 13px;
+  padding: 7px;
+}
+.proto .totals b {
+  font-size: clamp(17px, 3cqw, 28px);
+}
+.proto .totals > div:first-child {
+  background: var(--p-primary);
+  color: var(--p-onPrimary);
+}
+.proto .totals > div:first-child small {
+  color: inherit;
+}
+.proto progress {
+  flex: 1;
+  min-width: 40px;
+  height: 13px;
+  accent-color: var(--p-accent);
+}
+.proto .distribution > div {
+  font-size: 13px;
+  margin: 6px 0;
+}
+.proto .distribution span:last-child {
+  text-align: right;
+  min-width: 85px;
+}
+.proto .art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/5;
+  border: 0;
+  margin-bottom: 8px;
+  border-radius: 3px;
+  background:
+    radial-gradient(circle at 63% 30%, #fff2cc 0 10%, transparent 10.3%),
+    linear-gradient(145deg, transparent 55%, #1c4248 55.2%),
+    linear-gradient(36deg, #387777 40%, transparent 40.2%),
+    linear-gradient(#7cbec2, #ffdfa4);
+}
+.proto .a1 {
+  background: repeating-radial-gradient(
+    ellipse at 104% 98%,
+    #292039 0 9%,
+    #ea9563 9.3% 14%,
+    #fadbac 14.2% 19%
+  );
+}
+.proto .a2 {
+  background:
+    linear-gradient(167deg, transparent 57%, #e6e0cd 58%),
+    repeating-linear-gradient(172deg, #326582, #68c6ca 12%, #daf9f5 15%);
+}
+.proto .a3 {
+  background:
+    linear-gradient(0deg, #371c37 34%, transparent 34%),
+    radial-gradient(circle at 50% 51%, #ffecce 0 21%, transparent 21.2%),
+    linear-gradient(#7a4461, #fc996d 60%);
+}
+.proto .a4 {
+  filter: hue-rotate(70deg);
+}
+.proto .a5 {
+  background: repeating-radial-gradient(
+    ellipse at 0 0,
+    #16344e,
+    #4b94ab 18%,
+    #f8dfc5 19%,
+    #16344e 20%
+  );
+}
+.proto dialog {
+  width: min(480px, 90vw, 65vh);
+  margin: auto;
+  padding: 14px;
+  border: 0;
+  background: var(--p-card);
+  color: var(--p-text);
+}
+.proto dialog::backdrop {
+  background: #050815ba;
+}
+@container (max-width:700px) {
+  .proto .columns {
+    grid-template-columns: 1fr;
+  }
+  .proto .totals,
+  .proto .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .proto .totals > div:first-child {
+    grid-column: 1/-1;
+  }
+  .proto form input:first-child {
+    flex-basis: 100%;
+  }
+  .proto .entry {
+    padding: 10px;
+  }
+  .proto form {
+    gap: 5px;
+  }
+  .proto form :is(button, select) {
+    padding: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proto * {
+    transition: none;
+  }
+}
+.proto progress {
+  appearance: none;
+  height: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: none;
+  background: color-mix(in srgb, var(--p-text) 12%, transparent);
+}
+.proto progress::-webkit-progress-bar {
+  background: transparent;
+}
+.proto progress::-webkit-progress-value {
+  background: var(--p-accent);
+  border-radius: 8px;
+}
+.proto progress::-moz-progress-bar {
+  background: var(--p-accent);
+}
+.proto.money:not(.dense) {
+  background-image: radial-gradient(
+    at 95% 5%,
+    color-mix(in srgb, var(--p-primary) 28%, transparent),
+    transparent 44%
+  );
+}
+.proto.money:not(.dense)
+  :is(.entry, .distribution, .totals > div:not(:first-child)) {
+  backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--p-card) 85%, transparent);
+}
+.proto.board:not(.dense) .entry {
+  box-shadow: 0 4px 12px #2927570d;
+}
+.proto .entry input[type="checkbox"] {
+  min-height: 19px;
+}
+.proto option {
+  color: var(--p-text);
+  background: var(--p-card);
+}
+.proto .lookup {
+  width: 100%;
+  margin: 0 0 var(--space);
+}

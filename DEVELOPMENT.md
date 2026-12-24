@@ -3,9 +3,9 @@
 ## 运行与配置
 
 - Node.js 22.18+，npm ci、npm run dev。Tailwind 的 PostCSS 构建依赖本机进程间通信。
-- 在 .env.local 设置服务端变量，修改后重启服务。生产环境的 AI 接口需要 BUILD_TOKEN，网页上的访问码仅填写该值。密钥不得发送给浏览器或写入 Git。
+- 在 .env.local 设置服务端变量，修改后重启服务。配置模型后，所有访客均可直接发起 AI 生成。密钥不得发送给浏览器或写入 Git。
 - npm test 使用 Node 内置测试器与模拟请求。npm run build 同时进行类型检查，npm start 启动构建产物。测试不消耗真实模型配额。
-- vercel.json 指定 Next.js 与 API 执行时间，next.config.mjs 将设计表和模板包含在输出追踪中。部署时核对运行环境对函数时长的支持。开发实例内的每小时限流不会跨实例共享，公开启用 AI 前还需持久配额和请求体上限。当前没有自动部署或推送到远端。
+- vercel.json 指定 Next.js 与 API 执行时间，next.config.mjs 将设计表和模板包含在输出追踪中。部署时核对运行环境对函数时长的支持。每个实例每小时接受 30 次 AI 生成请求，超限返回 429。本地模板和设计检索不计入额度。实例间独立计数，实例重启后清零。
 
 ## 模型选择
 
@@ -34,7 +34,7 @@ POST /api/build 使用 JSON。design 返回单套方案，proposals 返回三套
 
 ## 云端适配准备
 
-supabase/schema.sql 为独立 Supabase 项目准备，包含项目快照、版本号与按用户隔离的行级策略。lib/cloud.ts 的 cloudStore 接受项目 URL、公开客户端密钥和返回当前用户令牌的函数。首次写入使用 saveProject(project)，更新时传入上次返回的 revision。冲突时重新读取并由用户决定保留哪个版本。尚未连接登录流程，默认工作台只用本地存储，不自动上传任何项目。模板业务数据和访问码不在云快照中。
+supabase/schema.sql 为独立 Supabase 项目准备，包含项目快照、版本号与按用户隔离的行级策略。lib/cloud.ts 的 cloudStore 接受项目 URL、公开客户端密钥和返回当前用户令牌的函数。首次写入使用 saveProject(project)，更新时传入上次返回的 revision。冲突时重新读取并由用户决定保留哪个版本。尚未连接登录流程，默认工作台只用本地存储，不自动上传任何项目。模板业务数据不在云快照中。
 
 ## 人工验收
 

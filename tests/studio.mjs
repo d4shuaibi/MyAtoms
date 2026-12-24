@@ -14,8 +14,8 @@ import { run } from "../lib/agent.mjs";
 import { readBuild } from "../lib/stream.mjs";
 import { POST } from "../app/api/build/route.js";
 const signal = new AbortController().signal;
-const call = (payload) =>
-  POST(
+const call = (payload, handler = POST) =>
+  handler(
     new Request("http://localhost/api/build", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -193,16 +193,16 @@ test("cloud adapter refuses stale writes, keeps session out of snapshot", async 
   await assert.rejects(db.saveProject(p, 1), /冲突/);
 });
 async function withProvider(fake, task) {
-  const { OPENAI_API_KEY, BUILD_TOKEN } = process.env;
+  const { OPENAI_API_KEY, NODE_ENV } = process.env;
   const original = globalThis.fetch;
   try {
     process.env.OPENAI_API_KEY = "unit-test-only";
-    process.env.BUILD_TOKEN = "";
+    process.env.NODE_ENV = "production";
     globalThis.fetch = fake;
     await task();
   } finally {
     globalThis.fetch = original;
-    for (const [k, v] of Object.entries({ OPENAI_API_KEY, BUILD_TOKEN })) {
+    for (const [k, v] of Object.entries({ OPENAI_API_KEY, NODE_ENV })) {
       if (v === undefined) delete process.env[k];
       else process.env[k] = v;
     }
@@ -300,4 +300,35 @@ test("homepage palette preview agrees with generated files and design settings",
   assert.deepEqual(spec.palette, result.design.palette);
   assert.equal(spec.style, result.design.style);
   assert.equal(spec.font, result.design.font);
+});
+
+test("public AI builds share a 30-request hourly limit, independent of templates", async (t) => {
+  let now = Date.now();
+  t.mock.method(Date, "now", () => now);
+  const { POST: build } = await import("../app/api/build/route.js?quota");
+  const ai = { ...input, mode: "ai", provider: "openai" };
+  let calls = 0;
+  await withProvider(
+    async () => {
+      calls++;
+      return new Response(null, { status: 400 });
+    },
+    async () => {
+      async function accepted() {
+        const res = await call(ai, build);
+        assert.equal(res.status, 200);
+        await res.text();
+      }
+      for (let i = 0; i < 30; i++) await accepted();
+      now += 3599999;
+      assert.equal((await call(ai, build)).status, 429);
+      assert.equal(calls, 30);
+      const local = await call(input, build);
+      assert.equal(local.status, 200);
+      await local.text();
+      now++;
+      await accepted();
+      assert.equal(calls, 31);
+    },
+  );
 });

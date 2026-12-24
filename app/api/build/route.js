@@ -7,7 +7,6 @@ export const maxDuration = 120;
 let count = 0,
   start = Date.now();
 export async function POST(req) {
-  const { BUILD_TOKEN: token } = process.env;
   const fail = (error, status) => Response.json({ error }, { status });
   if (!req.headers.get("content-type")?.startsWith("application/json"))
     return fail("需要 JSON", 415);
@@ -94,11 +93,7 @@ export async function POST(req) {
   }
   const { config, error, status } = resolveProvider(data.provider);
   if (error) return fail(error, status);
-  if (!token && process.env.NODE_ENV === "production")
-    return fail("请配置 BUILD_TOKEN", 503);
-  if (token && req.headers.get("authorization") !== "Bearer " + token)
-    return fail("请检查访问码", 403);
-  if (Date.now() - start > 3600000) {
+  if (Date.now() - start >= 3600000) {
     count = 0;
     start = Date.now();
   }

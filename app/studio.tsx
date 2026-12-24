@@ -14,7 +14,6 @@ import {
   ArrowLeft,
   Smartphone,
   Monitor,
-  KeyRound,
   Palette,
   Code2,
   Eye,
@@ -180,8 +179,7 @@ export default function Studio({
     [full, expand] = useState(false);
   const [draft, update] = useState<Draft>({}),
     [pending, track] = useState<Attempt>();
-  const auth = useRef(""),
-    auto = useRef(false),
+  const auto = useRef(false),
     field = useRef<HTMLTextAreaElement>(null),
     canvas = useRef<HTMLDivElement>(null),
     controller = useRef<AbortController | null>(null);
@@ -334,9 +332,6 @@ export default function Studio({
         signal: control.signal,
         headers: {
           "Content-Type": "application/json",
-          ...(!local && auth.current
-            ? { Authorization: "Bearer " + auth.current }
-            : {}),
         },
         body: JSON.stringify({
           ...request,
@@ -578,19 +573,6 @@ export default function Studio({
                 ? "AI 已配置"
                 : "本地模式"}
           </span>
-          {enabled && (
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label="访问码"
-              onClick={() => {
-                auth.current =
-                  window.prompt("输入站点访问码（仅当前页面有效）") || "";
-              }}
-            >
-              <KeyRound />
-            </Button>
-          )}
           {v && (
             <Button
               variant="outline"
